@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0d0d1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>LX-12生肖对齐 · 刘师人学</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0d0d1a;--card:#191a2e;--card2:#222244;--accent:#e8c547;--accent2:#ff6b6b;
+  --text:#e8e8f0;--muted:#8888aa;--border:#2a2a4a;--ok:#4ade80;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)
+}
+html,body{height:100%}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+  font-size:16px;line-height:1.6;overflow-x:hidden;
+  padding-bottom:calc(24px + var(--sab));
+  -webkit-text-size-adjust:100%
+}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px}
+@media(min-width:600px){.wrap{max-width:560px;padding:0 24px}}
+.hide{display:none!important}
+
+/* ---------- progress ---------- */
+#progress{position:fixed;top:0;left:0;right:0;height:3px;background:#1c1c30;z-index:90}
+#progressBar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s ease}
+
+/* ---------- intro ---------- */
+.hero{padding:calc(38px + var(--sat)) 0 8px;text-align:center}
+.hero .dragon{font-size:64px;line-height:1;margin-bottom:10px;filter:drop-shadow(0 6px 18px rgba(232,197,71,.35))}
+.hero h1{font-size:26px;color:var(--accent);letter-spacing:.5px}
+.hero h2{font-size:13px;color:var(--muted);font-weight:400;margin-top:8px;letter-spacing:2px}
+.sell{margin:22px 0 6px;display:flex;flex-direction:column;gap:10px}
+.sell div{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 15px;font-size:14px;color:var(--text);display:flex;gap:10px;align-items:flex-start}
+.sell span.i{color:var(--accent);flex-shrink:0}
+.yearbox{margin-top:18px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 15px}
+.yearbox label{font-size:13px;color:var(--muted);display:block;margin-bottom:8px}
+select{width:100%;padding:12px;border-radius:10px;background:var(--card2);color:var(--text);border:1px solid var(--border);font-size:16px;font-family:inherit;appearance:none;text-align:center}
+select:focus{outline:2px solid var(--accent);outline-offset:0}
+
+.btn{display:block;width:100%;background:var(--accent);color:#0d0d1a;border:none;border-radius:14px;
+  padding:16px;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;margin-top:16px;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);font-weight:600}
+.btn.plain{background:var(--card2);color:var(--text);border:1px solid var(--border);font-weight:600;font-size:15px}
+.btn.sm{padding:12px;font-size:15px}
+
+/* ---------- quiz ---------- */
+#quiz{padding-top:calc(26px + var(--sat))}
+.qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px;color:var(--muted)}
+.qtop b{color:var(--accent);font-size:15px}
+.qcard{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px 18px;margin-bottom:14px;animation:in .28s ease}
+@keyframes in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes back{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.qcard.back{animation:back .28s ease}
+.qcard h3{font-size:18px;line-height:1.5;margin-bottom:18px;color:var(--text);font-weight:600}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;align-items:center;gap:12px;padding:15px 15px;min-height:56px;background:var(--card2);
+  border:1.5px solid var(--border);border-radius:13px;cursor:pointer;font-size:15.5px;line-height:1.45;transition:.18s}
+.opt .k{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex-shrink:0;
+  border-radius:50%;background:#33335a;color:var(--muted);font-weight:700;font-size:13px}
+.opt.on{border-color:var(--accent);background:#31314f}
+.opt.on .k{background:var(--accent);color:#0d0d1a}
+
+.lik{margin-top:18px;padding-top:16px;border-top:1px dashed var(--border);animation:in .25s ease}
+.lik .q{font-size:13.5px;color:var(--muted);text-align:center;margin-bottom:11px}
+.lik .q b{color:var(--accent)}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.chip{background:var(--card2);border:1.5px solid var(--border);border-radius:11px;padding:12px 2px;
+  text-align:center;cursor:pointer;font-size:12px;color:var(--muted);transition:.15s;min-height:52px;
+  display:flex;flex-direction:column;justify-content:center;gap:3px}
+.chip b{font-size:16px;color:var(--text);font-weight:700}
+.chip.on{border-color:var(--accent);background:#31314f}
+.chip.on b{color:var(--accent)}
+.navrow{display:flex;gap:10px;align-items:center}
+.navrow .btn{margin-top:0}
+
+/* ---------- result ---------- */
+#result{padding-top:calc(24px + var(--sat))}
+.rhero{text-align:center;background:linear-gradient(160deg,#1b1b38,#121222);border:1px solid var(--border);
+  border-radius:18px;padding:24px 18px;margin-bottom:14px}
+.rhero .em{font-size:74px;line-height:1;filter:drop-shadow(0 8px 22px rgba(232,197,71,.4))}
+.rhero .nm{font-size:28px;font-weight:800;color:var(--accent);margin-top:12px}
+.rhero .cd{display:inline-block;background:var(--card2);border:1.5px solid var(--accent);color:var(--accent);
+  padding:7px 22px;border-radius:22px;margin-top:12px;font-family:ui-monospace,Menlo,monospace;font-size:17px;letter-spacing:4px;font-weight:700}
+.rhero .dl{font-size:14.5px;color:var(--muted);margin-top:12px}
+.rhero .arch{font-size:15px;color:var(--text);margin-top:10px;font-weight:600}
+.rhero .verse{font-size:15.5px;color:var(--accent);margin-top:10px;font-weight:700;letter-spacing:1px}
+details.song{background:var(--card);border:1px solid var(--border);border-radius:16px;margin-bottom:14px;overflow:hidden}
+details.song summary{padding:15px 16px;cursor:pointer;font-size:14.5px;color:var(--accent);font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.song summary::after{content:"▾";color:var(--muted);transition:.2s}
+details.song[open] summary::after{transform:rotate(180deg)}
+.songbody{padding:0 16px 15px}
+.songline{display:flex;gap:10px;padding:6px 0;border-top:1px dashed var(--border);font-size:14px;line-height:1.6}
+.songline:first-child{border-top:none}
+.songline .st{color:var(--accent);font-weight:700;flex-shrink:0;min-width:58px}
+
+.contrast{background:linear-gradient(120deg,#2a1d1d,#1a1a2e);border:1px solid #4a3030;border-radius:16px;padding:16px;margin-bottom:14px}
+.contrast .t{font-size:13px;color:var(--accent2);font-weight:700;margin-bottom:12px}
+.crow{display:flex;align-items:center;justify-content:center;gap:14px}
+.cbox{flex:1;text-align:center;background:#00000033;border-radius:12px;padding:12px 8px}
+.cbox .e{font-size:34px}
+.cbox .n{font-size:14px;margin-top:6px;color:var(--text);font-weight:600}
+.cbox .s{font-size:11px;color:var(--muted);margin-top:2px}
+.carrow{font-size:22px;color:var(--accent)}
+.contrast .note{font-size:13.5px;color:var(--text);margin-top:13px;line-height:1.65;background:#00000033;border-radius:10px;padding:11px 13px}
+
+.blk{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}
+.blk h4{color:var(--accent);font-size:14.5px;margin-bottom:11px;display:flex;align-items:center;gap:7px}
+.blk p{font-size:14.5px;line-height:1.7;color:var(--text)}
+canvas{width:100%;height:auto;display:block}
+.dimr{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.dimr .l{width:82px;font-size:12px;color:var(--muted);text-align:right;flex-shrink:0;line-height:1.3}
+.dimbg{flex:1;height:18px;background:var(--card2);border-radius:9px;overflow:hidden}
+.dimfill{height:100%;border-radius:9px;transition:width .8s ease}
+.dimr .v{font-size:12px;font-weight:700;min-width:34px;color:var(--text)}
+
+.mgmt{display:flex;flex-direction:column;gap:11px}
+.mrow{background:var(--card2);border-radius:12px;padding:12px 13px}
+.mrow .h{font-size:12.5px;color:var(--accent);font-weight:700;margin-bottom:5px}
+.mrow .b{font-size:14px;line-height:1.65;color:var(--text)}
+.mrow.warn .h{color:var(--accent2)}
+
+.prompt{background:#0f0f1c;border:1px dashed var(--border);border-radius:12px;padding:13px;font-size:13px;
+  line-height:1.7;color:#c8c8dd;white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;max-height:230px;overflow:auto}
+
+#shareWrap{text-align:center;margin-top:12px}
+#shareWrap img{width:100%;border-radius:14px;border:1px solid var(--border)}
+#shareWrap .tip{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+.tag{display:inline-block;background:var(--card2);border:1px solid var(--border);padding:6px 12px;border-radius:14px;
+  font-size:13px;margin:3px 4px 3px 0;color:var(--text)}
+.rank{display:flex;align-items:center;gap:9px;padding:8px 10px;background:var(--card2);border-radius:9px;margin-bottom:7px;font-size:13.5px}
+.rank .n{min-width:22px}
+.rank .bar{flex:1;height:14px;background:#191a2e;border-radius:7px;overflow:hidden}
+.rank .bf{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.rank .s{color:var(--muted);font-size:12px;min-width:26px;text-align:right}
+
+.cmp{background:linear-gradient(150deg,#14202e,#121222);border:1px solid #2a4a5a;border-radius:16px;padding:16px;margin-bottom:14px}
+.cmp .t{font-size:13px;color:#6bc5f7;font-weight:700;margin-bottom:12px}
+.cmp .sc{text-align:center;margin-bottom:12px}
+.cmp .sc b{font-size:40px;color:#6bc5f7;font-weight:800}
+.cmp .sc span{font-size:13px;color:var(--muted)}
+.cmp .who{display:flex;justify-content:center;align-items:center;gap:16px;font-size:14px;margin-bottom:12px}
+.cmp .li{font-size:13.5px;line-height:1.7;color:var(--text);background:#00000033;border-radius:10px;padding:11px 13px;margin-bottom:8px}
+
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:22px 0 8px;line-height:1.9}
+.toast{position:fixed;left:50%;bottom:calc(38px + var(--sab));transform:translateX(-50%) translateY(20px);
+  background:var(--accent);color:#0d0d1a;padding:11px 22px;border-radius:24px;font-size:14px;font-weight:700;
+  opacity:0;pointer-events:none;transition:.28s;z-index:200;white-space:nowrap;max-width:90vw}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<div id="progress" class="hide"><div id="progressBar"></div></div>
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════ 封面 ══════════════ -->
+<div id="intro">
+  <div class="wrap">
+    <div class="hero">
+      <div class="dragon">🐉</div>
+      <h1>LX-12 生肖对齐</h1>
+      <h2>刘师人学 · 十二生肖人格系统</h2>
+    </div>
+
+    <div class="sell">
+      <div><span class="i">⚡</span><span>12 道题，90 秒，找出你的<b>实际生肖</b></span></div>
+      <div><span class="i">🎭</span><span>出生生肖 ≠ 实际生肖？看看你活成了谁</span></div>
+      <div><span class="i">🧭</span><span>测完送<b>人生管理包</b> + 给你的 AI 的适配指令</span></div>
+    </div>
+
+    <div class="yearbox">
+      <label>选一下你的出生年份（用于对比传统生肖）</label>
+      <select id="birthYear"></select>
+    </div>
+
+    <button class="btn" id="startBtn" onclick="startQuiz()">开始测试 · 90秒</button>
+    <button class="btn plain hide" id="againBtn" onclick="showMyResult()">查看我上次的结果</button>
+
+    <div class="foot">
+      刘师人学 LX-12 v3 · Lew-AI &amp; LXgames<br>
+      人格决定你活成什么样子，而非生日
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 答题 ══════════════ -->
+<div id="quiz" class="hide">
+  <div class="wrap">
+    <div class="qtop">
+      <span>第 <b id="qidx">1</b> / 12 题</span>
+      <span id="qdim">能量维度</span>
+    </div>
+    <div id="qhost"></div>
+    <div class="navrow">
+      <button class="btn plain sm hide" id="prevBtn" onclick="prevQ()">← 上一题</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 结果 ══════════════ -->
+<div id="result" class="hide">
+  <div class="wrap" id="resultBody"></div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   知识库（与桌面版 v3 一致）
+   ═══════════════════════════════════════════════════════ */
+const ZODIAC={
+  rat:{cn:"鼠",en:"Rat",emoji:"🐭",code:"S-Y-B"},
+  ox:{cn:"牛",en:"Ox",emoji:"🐮",code:"S-Y-B"},
+  tiger:{cn:"虎",en:"Tiger",emoji:"🐯",code:"A-X-B"},
+  rabbit:{cn:"兔",en:"Rabbit",emoji:"🐰",code:"S-X-C"},
+  dragon:{cn:"龙",en:"Dragon",emoji:"🐲",code:"A-X-B"},
+  snake:{cn:"蛇",en:"Snake",emoji:"🐍",code:"A-Y-B"},
+  horse:{cn:"马",en:"Horse",emoji:"🐴",code:"A-X-B"},
+  sheep:{cn:"羊",en:"Sheep",emoji:"🐑",code:"S-X-C"},
+  monkey:{cn:"猴",en:"Monkey",emoji:"🐵",code:"A-X-C"},
+  rooster:{cn:"鸡",en:"Rooster",emoji:"🐔",code:"A-X-B"},
+  dog:{cn:"狗",en:"Dog",emoji:"🐶",code:"S-X-B"},
+  pig:{cn:"猪",en:"Pig",emoji:"🐷",code:"S-Y-C"}
+};
+const ORDER=["rat","ox","tiger","rabbit","dragon","snake","horse","sheep","monkey","rooster","dog","pig"];
+
+const P={
+  rat:{a:"诸葛亮式谋士 — 运筹帷幄之中",s:"聪明机敏，环境适应力极强，社交八面玲珑，危机嗅觉敏锐",w:"容易过度思虑，安全感需求高",ad:"信任直觉但别过度分析"},
+  ox:{a:"愚公移山式工匠 — 用汗水说话",s:"极致执行力与耐心，说到做到，团队坚实后盾",w:"固执，对新事物接受较慢",ad:"偶尔抬头看路，世界在变"},
+  tiger:{a:"将军型领袖 — 兵贵神速",s:"天生领导者，决断力MAX，危机中扛事",w:"急于求成，有时过于强势",ad:"速度是武器，倾听是盾牌"},
+  rabbit:{a:"艺术家型外交家 — 用温柔改变世界",s:"极高情绪智力，审美超群，冲突平衡者",w:"回避冲突，容易精神内耗",ad:"温柔是超能力，别怕亮出爪子"},
+  dragon:{a:"马斯克式创业者 — 改变世界是日常",s:"超乎常人的远见与格局，魅力四射，敢于颠覆",w:"好高骛远，容易自负",ad:"梦想再大也要一步步走"},
+  snake:{a:"司马懿式军师 — 出手必杀",s:"极致战略思维，一眼看穿本质，冷静理性",w:"多疑谨慎，社交疏离",ad:"60分的行动胜过100分的空想"},
+  horse:{a:"拓荒者式冒险家 — 生命不息折腾不止",s:"无穷热情与能量，说到就做到，社交明星",w:"三分钟热度，不喜束缚",ad:"热情是天赋，持久力是修炼"},
+  sheep:{a:"宫崎骏式创作者 — 用温柔治愈世界",s:"艺术审美与创造力，超强同理心，团队温暖",w:"优柔寡断，容易被左右",ad:"善良是礼物，但不是所有人都值得退让"},
+  monkey:{a:"孙悟空式天才 — 七十二变总有破局",s:"过人才智，反应神速，用创意破局",w:"专注力硬伤，容易半途而废",ad:"选一件事死磕到底"},
+  rooster:{a:"乔布斯式产品经理 — 完美是唯一标准",s:"无懈可击的执行标准，时间管理超群",w:"挑剔刻板，缺乏灵活性",ad:"够好了也是一种智慧"},
+  dog:{a:"关羽式守护者 — 义字当头",s:"无可挑剔的忠诚与责任感，正义感MAX",w:"过分操心，容易焦虑",ad:"放松一点，你也值得被照顾"},
+  pig:{a:"苏东坡式生活家 — 竹杖芒鞋轻胜马",s:"乐天派，真诚包容，生活美学家",w:"容易懈怠，缺乏紧迫感",ad:"快乐是天赋，别让它成为怠惰的借口"}
+};
+
+/* 人生管理包（按人格类型） */
+const MGMT={
+  rat:{rh:"深潜制：上午单线程处理判断类硬活，每天设一个「不再补数据、现在就拍板」的强制截止",
+       t3:"① 一件需要判断力的硬事（不放最后）② 一次风险/漏洞盘点 ③ 断网2小时",
+       st:"思虑过度、失眠",rc:"把脑内循环写下来，外包给纸或系统",dg:"分析瘫痪——方案齐了还不拍板",hp:"解开一个复杂谜题"},
+  ox:{rh:"固定块：连续时间做深潜，不切窗口、不接急活，每周留一次「抬头看路」的时间",
+       t3:"① 推进一项目标的实质一步 ② 一次与外界对齐（防闭门造车）③ 身体活动30分钟",
+       st:"过劳耗竭",rc:"体力活动释放",dg:"固执硬扛，拒绝变通到撞墙",hp:"完整交付一件有意义的事"},
+  tiger:{rh:"冲刺制：3天一个短目标，结束后强制复盘窗口，不给自己连续冲刺的机会",
+       t3:"① 今天必须拍板的一件事 ② 听一个反对意见并复述它 ③ 一次高强度运动",
+       st:"急火攻心、易怒",rc:"高强度运动",dg:"为速度牺牲质量与关系",hp:"赢下一场硬仗"},
+  rabbit:{rh:"协作节奏：把「回避冲突」换成「提前表态」，每天给自己留一段无社交的安静时间",
+       t3:"① 一次高质量协作 ② 一次明确表态（不绕弯）③ 一段独处的安静",
+       st:"情绪耗竭",rc:"艺术/自然疗愈",dg:"社交退缩与精神内耗",hp:"让一段关系变和谐"},
+  dragon:{rh:"愿景制：每周一次落地会，把大目标切成「一周能交付的小块」，进度不靠感觉靠台账",
+       t3:"① 推进愿景的关键一步 ② 一次与接地气伙伴的对齐 ③ 记录一个被验证/推翻的假设",
+       st:"愿景耗竭、自我膨胀",rc:"战略撤退与独处思考",dg:"好高骛远，摊子铺太大",hp:"看到一个大胆设想变成现实"},
+  snake:{rh:"研究制：上午深读、下午输出；给自己设「够好就发」的硬截止，60分交付优于100分空想",
+       t3:"① 一次深度钻研 ② 一次把半成品交付出去 ③ 一段无输入的独处",
+       st:"精神疲劳、社交疏离",rc:"独处+阅读",dg:"犬儒化与过度谨慎错失时机",hp:"看穿一件事的本质"},
+  horse:{rh:"短跑循环：25分钟冲刺+5分钟休息，大目标切到「今天就能完成」的颗粒度",
+       t3:"① 一个快速可见的成果 ② 一次社交充电 ③ 给一件没收尾的事收口",
+       st:"能量崩盘",rc:"社交恢复",dg:"三分钟热度、承诺过多",hp:"开启一件新鲜事"},
+  sheep:{rh:"创作流：固定创作时段但不排满，用「先做完再做好」破优柔，每天做一次明确拒绝",
+       t3:"① 一次创作输出 ② 一次与同伴的共创 ③ 一次明确说「不」",
+       st:"共情疲劳",rc:"创作性独处",dg:"过度退让、被别人左右",hp:"创造出美的东西"},
+  monkey:{rh:"主题制：同时只允许开一个新摊子，旧摊子必须先收尾才能开新的",
+       t3:"① 学一个新东西 ② 解一个有趣难题 ③ 把一件事做完（不是再做新的）",
+       st:"无聊压力",rc:"新奇刺激",dg:"注意力涣散、半途而废",hp:"学会一项新技能"},
+  rooster:{rh:"结构化冲刺+检查清单；同时给流程设一个「够好即交付」的标准，允许不完美收尾",
+       t3:"① 按清单推进的关键项 ② 一次标准校准 ③ 一次允许自己不完美",
+       st:"完美压力",rc:"精密型爱好",dg:"工作狂与刻板僵化",hp:"把一件事做到标准"},
+  dog:{rh:"稳定例行+明确的责任边界；每天留一段「今天不为任何人操心」的时间",
+       t3:"① 尽到本职的关键一事 ② 一次对外求助（别自己扛）③ 一次真正的休息",
+       st:"照顾者耗竭",rc:"被别人照顾",dg:"过度警惕与焦虑内耗",hp:"帮到需要帮助的人"},
+  pig:{rh:"舒适节奏+一个外部截止线（靠伙伴或日历催你），把享受生活也排进日程",
+       t3:"① 一件有截止时间的事 ② 一次享受生活的时刻 ③ 一次主动链接他人",
+       st:"逃避型压力",rc:"愉悦活动",dg:"拖延与安逸成瘾",hp:"享受当下的简单快乐"}
+};
+
+const QUESTIONS=[
+ {q:"💼 接到一个重要新项目，你通常怎么做？",dim:"能量维度",o:[
+   {k:"A",t:"立刻动手，先做再说",ds:{A:5,S:1},z:["tiger","dragon","horse","monkey","rooster"]},
+   {k:"B",t:"先调研分析再行动",ds:{A:3,S:3},z:["snake","rat","ox","dog"]},
+   {k:"C",t:"反复推演确保万无一失",ds:{A:1,S:5},z:["rabbit","sheep","pig"]}]},
+ {q:"🔥 遇到突发危机，你的本能反应是？",dim:"能量维度",o:[
+   {k:"A",t:"冲上去控制局面",ds:{A:5,S:1},z:["tiger","dragon","horse","monkey"]},
+   {k:"B",t:"稳住，先看清形势",ds:{A:3,S:3},z:["snake","rat","rooster","dog","ox"]},
+   {k:"C",t:"等别人先动，在后面支援",ds:{A:1,S:5},z:["rabbit","sheep","pig"]}]},
+ {q:"🎯 你更认同哪种工作节奏？",dim:"能量维度",o:[
+   {k:"A",t:"多线程并进，同时做几件事",ds:{A:5,S:1},z:["monkey","horse","tiger","rooster"]},
+   {k:"B",t:"看情况灵活调整",ds:{A:3,S:3},z:["dragon","snake","rat","dog"]},
+   {k:"C",t:"单线程，一次只做一件事",ds:{A:1,S:5},z:["ox","rabbit","sheep","pig"]}]},
+ {q:"⚡ 朋友说你做决定时最像？",dim:"能量维度",o:[
+   {k:"A",t:"快刀斩乱麻",ds:{A:5,S:1},z:["tiger","dragon","horse","rooster"]},
+   {k:"B",t:"权衡利弊后再决定",ds:{A:3,S:3},z:["rat","monkey","ox","dog","sheep"]},
+   {k:"C",t:"慢慢来不着急",ds:{A:1,S:5},z:["snake","rabbit","pig"]}]},
+ {q:"🎉 周末你最想怎么过？",dim:"社交维度",o:[
+   {k:"A",t:"组局约朋友，越热闹越好",ds:{X:5,Y:1},z:["tiger","monkey","horse","dragon","rooster"]},
+   {k:"B",t:"小范围聚聚，三五好友",ds:{X:3,Y:3},z:["rabbit","sheep","dog","ox","pig"]},
+   {k:"C",t:"一个人呆着谁也别找我",ds:{X:1,Y:5},z:["snake","rat"]}]},
+ {q:"💬 在团队里你通常扮演什么角色？",dim:"社交维度",o:[
+   {k:"A",t:"活跃气氛、带动讨论",ds:{X:5,Y:1},z:["monkey","horse","tiger","dragon","rooster"]},
+   {k:"B",t:"认真干活、偶尔插话",ds:{X:3,Y:3},z:["ox","rabbit","sheep","dog"]},
+   {k:"C",t:"默默做完自己的事",ds:{X:1,Y:5},z:["snake","rat","pig"]}]},
+ {q:"📱 社交软件上你一般是？",dim:"社交维度",o:[
+   {k:"A",t:"发言活跃，啥群都聊",ds:{X:5,Y:1},z:["tiger","horse","monkey","rooster"]},
+   {k:"B",t:"偶尔冒泡选择性回复",ds:{X:3,Y:3},z:["dragon","dog","ox","rabbit","sheep"]},
+   {k:"C",t:"基本不发言只看不说",ds:{X:1,Y:5},z:["snake","rat","pig"]}]},
+ {q:"🤝 认识新朋友时你更倾向于？",dim:"社交维度",o:[
+   {k:"A",t:"主动加好友找话题聊",ds:{X:5,Y:1},z:["monkey","horse","tiger","rooster"]},
+   {k:"B",t:"友善但等对方先开口",ds:{X:3,Y:3},z:["dragon","ox","rabbit","dog","sheep"]},
+   {k:"C",t:"能不聊就不聊",ds:{X:1,Y:5},z:["snake","rat","pig"]}]},
+ {q:"📊 做重要决策时你更依赖？",dim:"决策维度",o:[
+   {k:"A",t:"数据和逻辑分析",ds:{B:5,C:1},z:["snake","rat","rooster","ox","dog","tiger"]},
+   {k:"B",t:"兼顾理性和感受",ds:{B:3,C:3},z:["dragon","horse","monkey"]},
+   {k:"C",t:"直觉和内心感受",ds:{B:1,C:5},z:["rabbit","sheep","pig"]}]},
+ {q:"🎬 你看电影更容易被什么打动？",dim:"决策维度",o:[
+   {k:"A",t:"精妙的剧情逻辑",ds:{B:5,C:1},z:["snake","rat","rooster","tiger","ox"]},
+   {k:"B",t:"视听震撼和创意",ds:{B:3,C:3},z:["dragon","horse","monkey","dog"]},
+   {k:"C",t:"感人的情感故事",ds:{B:1,C:5},z:["rabbit","sheep","pig"]}]},
+ {q:"🤔 朋友找你倾诉时你通常？",dim:"决策维度",o:[
+   {k:"A",t:"分析问题出主意",ds:{B:5,C:1},z:["snake","rat","rooster","ox","tiger","dog"]},
+   {k:"B",t:"先听完再给建议",ds:{B:3,C:3},z:["dragon","horse","monkey"]},
+   {k:"C",t:"陪TA一起感受情绪",ds:{B:1,C:5},z:["rabbit","sheep","pig"]}]},
+ {q:"💡 你更欣赏哪种人？",dim:"决策维度",o:[
+   {k:"A",t:"头脑清晰、逻辑严密的人",ds:{B:5,C:1},z:["snake","rat","rooster","tiger","ox"]},
+   {k:"B",t:"有才华又有温度的人",ds:{B:3,C:3},z:["dragon","horse","monkey","dog"]},
+   {k:"C",t:"真诚善良、情感丰富的人",ds:{B:1,C:5},z:["rabbit","sheep","pig"]}]}
+];
+
+const LIK=["完全不是我","不太像","一般","比较像","非常像"];
+
+/* 十二生肖歌（对号入座） */
+const SONGS={
+  rat:{t:"子时鼠",v:"机灵活络智无穷，如意吉祥乐融融"},
+  ox:{t:"丑时牛",v:"埋头苦干业绩优，五谷丰登福长久"},
+  tiger:{t:"寅时虎",v:"一身正气胆气雄，千秋万代受尊崇"},
+  rabbit:{t:"卯时兔",v:"温顺和善又温柔，同心同德乐无忧"},
+  dragon:{t:"辰时龙",v:"呼风唤雨显神通，千秋功业耀苍穹"},
+  snake:{t:"巳时蛇",v:"灵秀从容度岁华，柔韧安康福满家"},
+  horse:{t:"午时马",v:"踏遍关山志气扬，前程万里永隆昌"},
+  sheep:{t:"未时羊",v:"温良知恩敬高堂，家和业顺万事昌"},
+  monkey:{t:"申时猴",v:"聪慧机灵百艺通，如意顺遂步步隆"},
+  rooster:{t:"酉时鸡",v:"昂首高声报鸡啼，前程似锦焕新机"},
+  dog:{t:"戌时狗",v:"忠心赤胆守门阶，世代和顺人人夸"},
+  pig:{t:"亥时猪",v:"知足常乐福气多，丰衣足食乐呵呵"}
+};
+const SONG_LINES=[["子时鼠","机灵活络智无穷","如意吉祥乐融融"],["丑时牛","埋头苦干业绩优","五谷丰登福长久"],
+  ["寅时虎","一身正气胆气雄","千秋万代受尊崇"],["卯时兔","温顺和善又温柔","同心同德乐无忧"],
+  ["辰时龙","呼风唤雨显神通","千秋功业耀苍穹"],["巳时蛇","灵秀从容度岁华","柔韧安康福满家"],
+  ["午时马","踏遍关山志气扬","前程万里永隆昌"],["未时羊","温良知恩敬高堂","家和业顺万事昌"],
+  ["申时猴","聪慧机灵百艺通","如意顺遂步步隆"],["酉时鸡","昂首高声报鸡啼","前程似锦焕新机"],
+  ["戌时狗","忠心赤胆守门阶","世代和顺人人夸"],["亥时猪","知足常乐福气多","丰衣足食乐呵呵"]];
+
+/* ═══════════ 状态 ═══════════ */
+let qIdx=0, answers=new Array(12).fill(null), birthYear=null, friendType=null;
+const $=id=>document.getElementById(id);
+const TRAD=["rat","ox","tiger","rabbit","dragon","snake","horse","sheep","monkey","rooster","dog","pig"];
+
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),1900);}
+
+function yearToZodiac(y){let i=((y-2020)%12+12)%12;return TRAD[i];}
+
+/* URL 参数：好友邀请 ?f=dragon */
+function readParams(){
+  const p=new URLSearchParams(location.search);
+  const f=p.get("f"); if(f&&ZODIAC[f]) friendType=f;
+}
+
+/* ═══════════ 封面 ═══════════ */
+function initIntro(){
+  const sel=$("birthYear");
+  let html='<option value="">— 选择出生年份（可跳过）—</option>';
+  for(let y=2012;y>=1940;y--){html+=`<option value="${y}">${y} 年</option>`;}
+  sel.innerHTML=html;
+  const saved=localStorage.getItem("lx12_result");
+  if(saved){$("againBtn").classList.remove("hide");}
+  if(friendType){
+    const f=ZODIAC[friendType];
+    $("startBtn").textContent=`好友是${f.emoji}${f.cn}型 · 来测测你俩合不合`;
+  }
+}
+
+function startQuiz(){
+  const v=$("birthYear").value;
+  birthYear=v?parseInt(v):null;
+  qIdx=0;answers=new Array(12).fill(null);
+  $("intro").classList.add("hide");
+  $("quiz").classList.remove("hide");
+  $("progress").classList.remove("hide");
+  renderQ();
+}
+
+/* ═══════════ 答题 ═══════════ */
+function renderQ(back){
+  const q=QUESTIONS[qIdx];
+  $("qidx").textContent=qIdx+1;
+  $("qdim").textContent=q.dim;
+  $("progressBar").style.width=((qIdx)/12*100)+"%";
+  $("prevBtn").classList.toggle("hide",qIdx===0);
+
+  const a=answers[qIdx];
+  let h=`<div class="qcard${back?' back':''}"><h3>${q.q}</h3><div class="opts">`;
+  q.o.forEach(o=>{
+    h+=`<div class="opt${a&&a.choice===o.k?" on":""}" onclick="pick('${o.k}')"><span class="k">${o.k}</span><span>${o.t}</span></div>`;
+  });
+  h+='</div>';
+  if(a&&a.choice){
+    h+=`<div class="lik"><div class="q">这个选项有多像你？<b>（点一下自动进入下一题）</b></div><div class="chips">`;
+    for(let i=1;i<=5;i++){
+      h+=`<div class="chip${a.likert===i?" on":""}" onclick="setLik(${i})"><b>${i}</b>${LIK[i-1]}</div>`;
+    }
+    h+='</div></div>';
+  }
+  h+='</div>';
+  $("qhost").innerHTML=h;
+  if(back)window.scrollTo({top:0});
+}
+
+function pick(k){
+  const cur=answers[qIdx];
+  answers[qIdx]={choice:k,likert:(cur&&cur.choice===k&&cur.likert)?cur.likert:null};
+  renderQ();
+  const el=$("qhost").querySelector(".lik");
+  if(el)el.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function setLik(n){
+  if(!answers[qIdx]||!answers[qIdx].choice)return;
+  answers[qIdx].likert=n;
+  const chips=$("qhost").querySelectorAll(".chip");
+  chips.forEach((c,i)=>c.classList.toggle("on",i===n-1));
+  setTimeout(()=>{
+    if(qIdx<11){qIdx++;renderQ();window.scrollTo({top:0});}
+    else finish();
+  },260);
+}
+
+function prevQ(){if(qIdx>0){qIdx--;renderQ(true);}}
+
+/* ═══════════ 计分（与 v3 一致） ═══════════ */
+function computeResult(ans){
+  const ds={A:0,S:0,X:0,Y:0,B:0,C:0},zw={};
+  ORDER.forEach(z=>zw[z]=0);
+  ans.forEach((a,i)=>{
+    if(!a||!a.choice)return;
+    const o=QUESTIONS[i].o.find(x=>x.k===a.choice);if(!o)return;
+    const w=(a.likert||3)/3;
+    for(const k in o.ds)ds[k]+=o.ds[k]*w;
+    o.z.forEach(z=>{zw[z]+=(a.likert||3);});
+  });
+  const pct=(a,b)=>{const t=(ds[a]||0)+(ds[b]||0);return t>0?{[a]:+(ds[a]/t*100).toFixed(1),[b]:+(ds[b]/t*100).toFixed(1)}:{[a]:50,[b]:50};};
+  const en=pct("A","S"),so=pct("X","Y"),de=pct("B","C");
+  let code=[en.A>=en.S?"A":"S",so.X>=so.Y?"X":"Y",de.B>=de.C?"B":"C"].join("-");
+  const ranked=ORDER.map(z=>({key:z,...ZODIAC[z],score:zw[z],total:zw[z]+(ZODIAC[z].code===code?5:0)}))
+    .sort((a,b)=>b.total-a.total);
+  return {code,en,so,de,top:ranked[0],ranking:ranked,
+    radar:[en.A,en.S,so.X,so.Y,de.B,de.C],p:P[ranked[0].key]};
+}
+
+function finish(){
+  const r=computeResult(answers);
+  localStorage.setItem("lx12_result",JSON.stringify({type:r.top.key,code:r.code,ts:Date.now(),birthYear:birthYear,
+    dims:{en:r.en,so:r.so,de:r.de},ranking:r.ranking.map(x=>({key:x.key,total:x.total}))}));
+  $("progress").classList.add("hide");
+  showResult(r);
+}
+
+/* ═══════════ 结果渲染 ═══════════ */
+function showResult(r){
+  $("quiz").classList.add("hide");
+  $("intro").classList.add("hide");
+  $("result").classList.remove("hide");
+  const z=r.top,p=r.p;
+  const tz=birthYear?yearToZodiac(birthYear):null;
+  const same=tz===z.key;
+  let tName="",tEm="";
+  if(tz){tName=ZODIAC[tz].cn;tEm=ZODIAC[tz].emoji;}
+
+  let h="";
+  /* Hero */
+  h+=`<div class="rhero">
+    <div class="em">${z.emoji}</div>
+    <div class="nm">${z.cn}型 · ${z.en}</div>
+    <div class="cd">${z.code}</div>
+    <div class="arch">${p.a}</div>
+    <div class="verse">${SONGS[z.key].t} · ${SONGS[z.key].v}</div>
+    <div class="dl">人格码 ${z.code} → 你的实测码 <b style="color:var(--accent)">${r.code}</b></div>
+  </div>`;
+
+  /* 反差卡 */
+  if(tz){
+    h+=`<div class="contrast">
+      <div class="t">✨ 出生生肖 vs 实际生肖</div>
+      <div class="crow">
+        <div class="cbox"><div class="e">${tEm}</div><div class="n">${tName}</div><div class="s">出生生肖</div></div>
+        <div class="carrow">→</div>
+        <div class="cbox"><div class="e">${z.emoji}</div><div class="n">${z.cn}</div><div class="s">实际人格</div></div>
+      </div>
+      <div class="note">${same
+        ? `你的出生生肖和实际人格一致，属于少见的「表里如一」——但这也意味着两套禀赋的重叠没带来额外张力。`
+        : `你是 <b>${tName}年出生</b>，却活成了 <b>${z.emoji}${z.cn}型</b>。出生无法选择，人格是你自己活出来的——这中间的落差，正是你最独特的地方。`}</div>
+    </div>`;
+  }
+
+  /* 雷达 */
+  h+=`<div class="blk"><h4>🧭 三维人格雷达</h4><canvas id="radar" width="640" height="640"></canvas>
+    <div id="dimBars" style="margin-top:14px"></div></div>`;
+
+  /* 优势短板 */
+  h+=`<div class="blk"><h4>💪 核心优势</h4><p>${p.s}</p></div>
+      <div class="blk"><h4>⚠️ 注意短板</h4><p>${p.w}</p></div>
+      <div class="blk"><h4>💡 成长建议</h4><p>${p.ad}</p></div>`;
+
+  /* 人生管理包 */
+  const m=MGMT[z.key];
+  h+=`<div class="blk"><h4>🧳 你的人生管理包</h4><div class="mgmt">
+    <div class="mrow"><div class="h">⏱ 工作节奏处方</div><div class="b">${m.rh}</div></div>
+    <div class="mrow"><div class="h">✅ 每天三件事模板</div><div class="b">${m.t3}</div></div>
+    <div class="mrow warn"><div class="h">🚨 压力预警信号</div><div class="b">${m.st} → 恢复方式：${m.rc}</div></div>
+    <div class="mrow warn"><div class="h">⚠️ 危险信号</div><div class="b">${m.dg}</div></div>
+    <div class="mrow"><div class="h">😊 幸福配方</div><div class="b">${m.hp}</div></div>
+  </div></div>`;
+
+  /* AI 适配提示词 */
+  const prompt=buildPrompt(z,r.code,p);
+  h+=`<div class="blk"><h4>🤖 给你的 AI 的适配指令</h4>
+    <div class="prompt" id="promptText">${esc(prompt)}</div>
+    <button class="btn plain sm" onclick="copyPrompt()">📋 复制，发给你的 AI 助手</button>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:9px">复制后粘进豆包／Kimi／ChatGPT／微信里的任何AI，它就知道该怎么跟你说话了。</p>
+  </div>`;
+
+  /* 分享 */
+  h+=`<div class="blk"><h4>📤 分享 / 邀请好友来对拍</h4>
+    <button class="btn" onclick="makeShare()">🖼 生成分享图（可存相册）</button>
+    <div id="shareWrap"></div>
+    <button class="btn plain sm" onclick="copyInvite()">🔗 复制邀请链接（好友测完自动算合拍度）</button>
+    <button class="btn plain sm" onclick="copyText()">✍️ 复制一段文案，发朋友圈/群里</button>
+  </div>`;
+
+  /* 十二生肖歌 · 对号入座 */
+  h+=`<details class="song"><summary>🎵 十二生肖歌 · 全表对号入座</summary><div class="songbody">
+    ${SONG_LINES.map(l=>`<div class="songline"><span class="st">${l[0]}</span><span>${l[1]}，${l[2]}</span></div>`).join("")}
+    <button class="btn plain sm" style="margin-top:12px" onclick="copySong()">📋 复制整首歌</button>
+  </div></details>`;
+
+  /* 好友合拍 */
+  if(friendType){h+=friendBlock(z.key,friendType);}
+  else{h+=`<div class="blk" id="cmpSlot" style="display:none"></div>`;}
+
+  /* 团队兼容 + 排行 */
+  const compat=ORDER.filter(k=>k!==z.key).filter(k=>{
+    let d=0;for(let i=0;i<5;i+=2)if(ZODIAC[k].code[i]!==z.code[i])d++;return d>=2;});
+  h+=`<div class="blk"><h4>🤝 天然合拍类型</h4><div>${compat.map(k=>`<span class="tag">${ZODIAC[k].emoji} ${ZODIAC[k].cn}</span>`).join("")}</div></div>`;
+
+  h+=`<div class="blk"><h4>🏆 得分排行</h4>${r.ranking.slice(0,6).map((x,i)=>{
+    const med=["🥇","🥈","🥉","4️⃣","5️⃣","6️⃣"][i];
+    return `<div class="rank"><span class="n">${med}</span><span>${x.emoji}${x.cn}</span>
+      <span style="color:var(--muted);font-size:11px">${x.code}</span>
+      <div class="bar"><div class="bf" style="width:${Math.min(100,x.total/60*100)}%"></div></div>
+      <span class="s">${x.total}</span></div>`;}).join("")}</div>`;
+
+  h+=`<button class="btn ghost" onclick="restart()">🔄 重新测试</button>
+      <div class="foot">刘师人学 LX-12 v3 · Lew-AI &amp; LXgames<br>人格决定你活成什么样子，而非生日</div>`;
+
+  $("resultBody").innerHTML=h;
+
+  /* 维度条 */
+  const db=$("dimBars");
+  [["主动/沉稳",r.en.A,r.en.S,"linear-gradient(90deg,#e8c547,#f0a040)"],
+   ["外向/内敛",r.so.X,r.so.Y,"linear-gradient(90deg,#6bc5f7,#4a9eff)"],
+   ["理性/感性",r.de.B,r.de.C,"linear-gradient(90deg,#a78bfa,#7c3aed)"]].forEach(d=>{
+    const hi=d[1]>=d[2]?[d[1],d[2]]:[d[2],d[1]];
+    db.insertAdjacentHTML("beforeend",
+      `<div class="dimr"><div class="l">${d[0]}</div><div class="dimbg">
+        <div class="dimfill" style="width:${hi[0]}%;background:${d[3]}"></div></div>
+        <div class="v">${hi[0].toFixed(0)}%</div></div>`);
+  });
+
+  drawRadar(r.radar);
+  window.scrollTo({top:0});
+}
+
+function showMyResult(){
+  try{
+    const s=JSON.parse(localStorage.getItem("lx12_result"));
+    if(!s||!ZODIAC[s.type]){toast("没有历史记录");return;}
+    if(s.birthYear){birthYear=s.birthYear;$("birthYear").value=String(s.birthYear);}
+    const q=ZODIAC[s.type];
+    const ranked=s.ranking.map(x=>({key:x.key,...ZODIAC[x.key],total:x.total}));
+    $("intro").classList.add("hide");
+    showResult({code:s.code,en:s.dims.en,so:s.dims.so,de:s.dims.de,
+      top:{key:s.type,...q,score:0,total:0},ranking,p:P[s.type],
+      radar:[s.dims.en.A,s.dims.en.S,s.dims.so.X,s.dims.so.Y,s.dims.de.B,s.dims.de.C]});
+  }catch(e){toast("记录读取失败");}
+}
+
+function restart(){
+  answers=new Array(12).fill(null);qIdx=0;
+  $("result").classList.add("hide");$("intro").classList.remove("hide");
+  window.scrollTo({top:0});
+}
+
+/* ═══════════ 合拍度 ═══════════ */
+function hashPair(a,b){
+  let s=(a+b).split("").reduce((x,c)=>x+c.charCodeAt(0),0);return (s%9)-4;
+}
+function friendBlock(my,fr){
+  const A=ZODIAC[my],B=ZODIAC[fr];
+  let match=0,notes=[];
+  for(let i=0;i<5;i+=2){
+    if(A.code[i]===B.code[i])match++;
+    else{
+      if(i===0)notes.push("<b>节奏不同</b>：一个边做边想，一个想清楚才动——排期时别互相等。");
+      if(i===2)notes.push("<b>社交电量不同</b>：一个靠人群充电，一个靠独处回血——别把对方的沉默当冷淡。");
+      if(i===4)notes.push("<b>决策语言不同</b>：一个要数据和逻辑，一个要感受和直觉——说服对方要换频道。");
+    }
+  }
+  const base=my===fr?93:[42,58,76,88][match];
+  const score=Math.max(30,Math.min(97,base+hashPair(my,fr)));
+  const label=score>=88?"同频共振":score>=72?"互补型搭档":score>=55?"需要磨合":score>=42?"差异很大":"两个世界的人";
+  return `<div class="cmp">
+    <div class="t">💞 你和好友的合拍度</div>
+    <div class="who"><span>${A.emoji}${A.cn}型</span><span style="color:#6bc5f7">×</span><span>${B.emoji}${B.cn}型</span></div>
+    <div class="sc"><b>${score}</b><span> 分 · ${label}</span></div>
+    <div style="font-size:12.5px;color:var(--muted);text-align:center;margin-bottom:12px">维度吻合 ${match}/3 · 三字码 ${A.code} vs ${B.code}</div>
+    ${notes.length?notes.map(n=>`<div class="li">${n}</div>`).join(""):`<div class="li">三个维度全部吻合，你们理解彼此几乎不需要解释——注意别一起放大同一个盲区。</div>`}
+  </div>`;
+}
+
+/* ═══════════ 分享 ═══════════ */
+function inviteURL(){
+  const s=JSON.parse(localStorage.getItem("lx12_result")||"null");
+  const t=s?s.type:"dragon";
+  return location.origin+location.pathname+"?f="+t;
+}
+function copyInvite(){
+  copy(inviteURL(),"邀请链接已复制，发给好友试试");
+}
+function copyText(){
+  const s=JSON.parse(localStorage.getItem("lx12_result")||"null");
+  const z=ZODIAC[s?s.type:"dragon"];
+  const txt=`我测了下刘师人学的 LX-12 生肖人格，我的实际生肖是 ${z.emoji}${z.cn}（${z.code}）。\n挺准的，你去测测看你的：${inviteURL()}`;
+  copy(txt,"文案已复制");
+}
+function copyPrompt(){copy(document.getElementById("promptText").textContent,"适配指令已复制，去粘给你的AI");}
+function copySong(){
+  const txt="🐲 十二生肖歌 · 对号入座\n\n"+SONG_LINES.map(l=>`${l[0]}\n${l[1]}\n${l[2]}`).join("\n\n");
+  copy(txt,"十二生肖歌已复制");
+}
+function copy(t,ok){
+  const done=()=>toast(ok);
+  if(navigator.clipboard&&location.protocol!=="file:"){
+    navigator.clipboard.writeText(t).then(done).catch(()=>fallback(t,done));
+  }else fallback(t,done);
+}
+function fallback(t,done){
+  const ta=document.createElement("textarea");
+  ta.value=t;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand("copy");done();}catch(e){toast("复制失败，请长按选择");}
+  document.body.removeChild(ta);
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+function makeShare(){
+  const s=JSON.parse(localStorage.getItem("lx12_result")||"null");
+  if(!s){toast("先完成测试");return;}
+  const z=ZODIAC[s.type],p=P[s.type];
+  const tz=birthYear?yearToZodiac(birthYear):null;
+  const W=750,H=1060,c=document.createElement("canvas");
+  c.width=W;c.height=H;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#16162e");g.addColorStop(1,"#0d0d1a");
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle="#e8c547";x.lineWidth=3;x.strokeRect(18,18,W-36,H-36);
+  x.textAlign="center";
+  x.fillStyle="#8888aa";x.font="24px system-ui,sans-serif";
+  x.fillText("刘师人学 · LX-12 生肖人格对齐",W/2,86);
+  x.font="150px system-ui,sans-serif";x.fillText(z.emoji,W/2,268);
+  x.fillStyle="#e8c547";x.font="bold 62px system-ui,sans-serif";
+  x.fillText(z.cn+"型 · "+z.en,W/2,368);
+  x.fillStyle="#e8e8f0";x.font="bold 40px ui-monospace,monospace";
+  x.fillText(s.code,W/2,436);
+  x.fillStyle="#8888aa";x.font="24px system-ui,sans-serif";
+  x.fillText(p.a.length>22?p.a.slice(0,22):p.a,W/2,486);
+
+  x.fillStyle="#e8c547";x.font="bold 27px system-ui,sans-serif";
+  x.fillText(SONGS[s.type].t+" · "+SONGS[s.type].v,W/2,522);
+
+  if(tz){
+    const same=tz===s.type;
+    x.fillStyle="#1d1d33";x.fillRect(70,556,W-140,120);
+    x.fillStyle="#ff6b6b";x.font="bold 26px system-ui,sans-serif";
+    x.fillText(same?"出生生肖 = 实际生肖（表里如一）":"出生生肖 ≠ 实际生肖",W/2,598);
+    x.fillStyle="#e8e8f0";x.font="36px system-ui,sans-serif";
+    x.fillText(same?`${ZODIAC[tz].emoji} ${ZODIAC[tz].cn}`
+      :`出生 ${ZODIAC[tz].emoji}${ZODIAC[tz].cn}  →  实际 ${z.emoji}${z.cn}`,W/2,652);
+  }
+  /* 维度条 */
+  const dims=[["主动",s.dims.en.A,"#e8c547"],["外向",s.dims.so.X,"#6bc5f7"],["理性",s.dims.de.B,"#a78bfa"]];
+  dims.forEach((d,i)=>{
+    const y=700+i*64;
+    x.textAlign="left";x.fillStyle="#8888aa";x.font="24px system-ui,sans-serif";
+    x.fillText(d[0],80,y+8);
+    x.fillStyle="#222244";x.fillRect(150,y-14,W-300,26);
+    x.fillStyle=d[2];x.fillRect(150,y-14,(W-300)*d[1]/100,26);
+    x.textAlign="right";x.fillStyle="#e8e8f0";x.font="bold 24px system-ui,sans-serif";
+    x.fillText(d[1].toFixed(0)+"%",W-80,y+8);
+  });
+  x.textAlign="center";
+  x.fillStyle="#e8c547";x.font="bold 28px system-ui,sans-serif";
+  x.fillText("测测你的实际生肖 →",W/2,950);
+  x.fillStyle="#8888aa";x.font="20px system-ui,sans-serif";
+  x.fillText(location.host||"LX-12",W/2,990);
+  x.fillStyle="#5a5a7a";x.font="19px system-ui,sans-serif";
+  x.fillText("人格决定你活成什么样子，而非生日",W/2,1024);
+
+  const url=c.toDataURL("image/png");
+  $("shareWrap").innerHTML=`<img src="${url}" alt="分享图"><div class="tip">长按图片保存到相册，或点下面按钮下载</div>
+    <a class="btn plain sm" style="text-decoration:none;text-align:center;display:block;margin-top:10px" href="${url}" download="LX12-${z.cn}型.png">⬇️ 下载分享图</a>`;
+  $("shareWrap").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ═══════════ 雷达 ═══════════ */
+function drawRadar(v){
+  const c=$("radar");if(!c)return;const x=c.getContext("2d");
+  const W=c.width,cx=W/2,cy=W/2,R=190;
+  x.clearRect(0,0,W,W);
+  const ang=[-Math.PI/2,-Math.PI/2+Math.PI/3,-Math.PI/2+2*Math.PI/3,-Math.PI/2+Math.PI,-Math.PI/2+4*Math.PI/3,-Math.PI/2+5*Math.PI/3];
+  for(let g=1;g<=5;g++){
+    x.beginPath();
+    for(let i=0;i<=6;i++){const a=ang[i%6],r=R*g/5;
+      const px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py);}
+    x.strokeStyle="#2a2a4a";x.lineWidth=2;x.stroke();
+  }
+  ang.forEach(a=>{x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a));
+    x.strokeStyle="#3a3a5a";x.lineWidth=2;x.stroke();});
+  x.beginPath();
+  v.forEach((val,i)=>{const r=R*val/100;
+    const px=cx+r*Math.cos(ang[i]),py=cy+r*Math.sin(ang[i]);i?x.lineTo(px,py):x.moveTo(px,py);});
+  x.closePath();x.fillStyle="rgba(232,197,71,.22)";x.fill();
+  x.strokeStyle="#e8c547";x.lineWidth=4;x.stroke();
+  v.forEach((val,i)=>{const r=R*val/100;
+    x.beginPath();x.arc(cx+r*Math.cos(ang[i]),cy+r*Math.sin(ang[i]),7,0,Math.PI*2);
+    x.fillStyle="#e8c547";x.fill();});
+  const labels=["主动","沉稳","外向","内敛","理性","感性"];
+  x.font="22px system-ui,sans-serif";x.fillStyle="#8888aa";
+  ang.forEach((a,i)=>{
+    const lr=R+40,px=cx+lr*Math.cos(a),py=cy+lr*Math.sin(a);
+    x.textAlign=Math.abs(Math.cos(a))<.2?"center":(Math.cos(a)>0?"left":"right");
+    x.textBaseline="middle";x.fillText(labels[i],px,py);
+  });
+  x.textAlign="center";x.fillStyle="#e8c547";x.font="bold 34px system-ui,sans-serif";
+  x.fillText("LX-12",cx,cy);
+}
+
+/* ═══════════ AI 适配提示词 ═══════════ */
+function buildPrompt(z,code,p){
+  const tone={A:"直接给结论，先说行动项再说细节，不要铺垫和客套",S:"温和按步骤，先给完整脉络再给细节，不要跳步"}[code[0]];
+  const soc={X:"可以多和我互动讨论，允许发散，多确认我是否跟得上",Y:"少寒暄，输出简洁克制，一次只推进一件事"}[code[1]];
+  const dec={B:"用数据、逻辑链、对比表支撑你的结论，结论要可验证",C:"多用故事、场景、例子来讲，先照顾感受再讲道理"}[code[2]];
+  return `【我的 LX-12 人格配置 · 请按此与我协作】
+
+我的实际生肖：${z.emoji} ${z.cn}型（${z.en}）
+人格三字码：${code} → ${z.code}
+人物原型：${p.a}
+
+▸ 沟通语气：${tone}
+▸ 互动方式：${soc}
+▸ 决策支持：${dec}
+
+▸ 我的优势（可以放心交给我）：${p.s}
+▸ 我的短板（请帮我兜住）：${p.w}
+▸ 我的成长建议：${p.ad}
+
+协作要求：
+1. 不要用"作为一个AI"之类的套话，直接进入正事。
+2. 当我的判断出错时，指出问题本身，不要迎合我。
+3. 每天/每次对话结束时，用一句话提醒我："${MGMT[z.key].dg}"。
+
+—— 由 刘师人学 LX-12 生肖人格系统 生成`;
+}
+
+/* ═══════════ 启动 ═══════════ */
+readParams();
+initIntro();
+if(friendType){
+  const f=ZODIAC[friendType];
+  setTimeout(()=>toast(`好友是${f.emoji}${f.cn}型，测完看你俩合拍度`),600);
+}
+document.addEventListener("gesturestart",e=>e.preventDefault());
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 测试中间产物（网页版一致性校验会生成）
+tests/_tmp/
+
+# 本地档案
+.lx12/
+profile.json
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 个人报告输出
+*.report.md
+reports/
