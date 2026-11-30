@@ -1,6 +1,6 @@
-# LX-12 Zodiac Personality Alignment
+# LX-12 China Zodiac Personality Alignment
 
-> **LiuShi RenXue (刘师人学)** — Redefine your "actual zodiac": **personality, not birthday, decides who you are.**
+> **Lew RenAi (刘师人学)** — Redefine your "actual zodiac": **personality, not birthday, decides who you are.**
 >
 > A modern personality tool built on traditional Chinese zodiac culture. 12 questions,
 > the animal you *actually* live as, plus a practical plan for communication,
@@ -120,7 +120,7 @@ Traditional zodiac years are approximated from the Gregorian year; births around
 
 ## About
 
-**LiuShi RenXue (刘师人学)** was founded by Lew. LX-12 is its core model —
+**LiuShi RenAi (刘师人学)** was founded by Lew. LX-12 is its core model —
 Lew (concept and theory) × the LXgames team (design and engineering).
 
 License: [MIT](LICENSE) © 2026 Lew / LXgames · 中文说明见 [`README.md`](README.md)
