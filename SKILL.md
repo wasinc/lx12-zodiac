@@ -119,4 +119,4 @@ python3 scripts/lx12.py report --json
 
 ## 授权 · License
 
-MIT © 2026 Lew / LXgames · 刘师人学 LiuShi RenXue
+MIT © 2026 Lew / LXgames · 刘师人学 LiuAi RenAi
