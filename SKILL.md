@@ -2,7 +2,7 @@
 name: lx12-zodiac
 description: "LX-12 生肖人格对齐评测（刘师人学）。测出你/用户的实际生肖人格，按类型适配沟通、管理决策、保护人格。"
 version: 3.0.0
-author: Lew (刘师人学 LiuShi RenXue) + LXgames
+author: Lew (刘师人学 Lew RenAi) + LXgames
 license: MIT
 platforms: [windows, linux, macos]
 required_commands: [python3]
